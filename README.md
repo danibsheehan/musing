@@ -151,7 +151,7 @@ push/PR/weekly schedule; **dependency review**
 ([`dependency-review.yml`](.github/workflows/dependency-review.yml)) flags newly-introduced
 vulnerable/incompatible dependencies in a PR's diff; **PR guide**
 ([`pr-guide.yml`](.github/workflows/pr-guide.yml)) scaffolds an empty PR description, posts a
-sticky checklist/reviewer-focus comment, and applies path-based labels (same-repo PRs only);
+sticky checklist/reviewer-focus comment, and applies path-based labels (same-repo PRs only), and needs a [repo Actions policy](docs/deploy.md#allow-pull_request_target-for-pr-guide) to run;
 **Lighthouse CI** ([`lighthouse.yml`](.github/workflows/lighthouse.yml)) audits a local
 production build and posts warn-level performance/accessibility/best-practices/SEO scores.
 
