@@ -68,3 +68,31 @@ Once deployed, **weekly probe smoke** (`.github/workflows/weekly-probe-smoke.yml
 `GET /health` on `service/` every Monday, reusing the `VITE_AI_SERVICE_URL` secret already
 set for the frontend build — a rare drift check, not a chatty uptime monitor, so it won't
 wake a scale-to-zero Cloud Run revision more than once a week.
+
+## Allow `pull_request_target` for PR guide
+
+This is a repository setting rather than a deploy target, and it is only needed for the **PR
+guide** workflow (`.github/workflows/pr-guide.yml`). GitHub blocks `pull_request_target` on
+public repositories by default, so without a policy allowing it every PR guide run ends in
+`startup_failure`. The policy lives in repo settings, not in code, so a copy of this repo needs
+its own.
+
+Under **Settings → Actions → Policies**, create a policy:
+
+| Field                   | Value                                    |
+| :---------------------- | :--------------------------------------- |
+| Name                    | `Allow pull_request_target for PR guide` |
+| Enforcement             | Active                                   |
+| Workflow path (include) | `.github/workflows/pr-guide.yml`         |
+| Rule: restrict events   | `pull_request_target` only               |
+| Actor restriction       | None, so Dependabot PRs still get it     |
+
+**Why this is safe:** the shared `danibsheehan/dani-actions` workflow that does the work runs
+only for PRs from the same repository (not forks), checks out the **base** commit, and reads the
+PR head only as diff and commit metadata. It never executes PR code.
+
+**What would make it unsafe:** `pull_request_target` runs with a write-scoped token. If this
+workflow, or the shared one it calls, ever checked out and ran PR head code, untrusted code
+could use that token. Re-check this when bumping the `dani-actions` pin, and keep the policy
+limited to that one file. See
+[GitHub's guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).

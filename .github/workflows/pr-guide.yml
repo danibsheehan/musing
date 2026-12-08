@@ -1,4 +1,6 @@
 # Sticky PR guide comment + path labels. Non-blocking; separate from verify.
+# pull_request_target is blocked on public repos unless a repo Actions policy allows it for
+# this file; see docs/deploy.md ("Allow pull_request_target for PR guide").
 name: PR guide
 
 on:

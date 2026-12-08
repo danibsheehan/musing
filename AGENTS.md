@@ -205,7 +205,7 @@ branches/PRs, retargeting and rebasing later PRs in the stack as earlier ones me
   commits, then the `foundations:pr-ready` skill (PR template filled, no secrets).
   Same-repo PRs get an
   automatic **PR guide** sticky comment (`.github/workflows/pr-guide.yml`) — keep the
-  template accurate anyway. CI (`.github/workflows/verify.yml`, via dani-actions'
+  template accurate anyway. If PR guide shows `startup_failure`, check the repo Actions policy described in [docs/deploy.md](docs/deploy.md#allow-pull_request_target-for-pr-guide). CI (`.github/workflows/verify.yml`, via dani-actions'
   `npm-verify.yml`) reports one required check per package per concern — e.g. `verify /
 lint (app)`, `verify / test (service)` — rather than a single combined check; get exact
   names from a real PR's checks, not from memory, before touching branch-ruleset config. If
