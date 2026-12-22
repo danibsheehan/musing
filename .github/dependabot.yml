@@ -7,6 +7,12 @@ updates:
     schedule:
       interval: daily
     open-pull-requests-limit: 10
+    ignore:
+      # typescript-eslint requires typescript <6.1.0, so TS 7 fails `npm ci`
+      # with ERESOLVE. Remove once its peer range allows TS 7:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: "typescript"
+        versions: [">=7"]
     groups:
       # vitest and @vitest/coverage-v8 have a strict peer dependency on each
       # other's exact version. Grouped ahead of npm-minor-and-patch so a
@@ -35,6 +41,12 @@ updates:
     schedule:
       interval: daily
     open-pull-requests-limit: 10
+    ignore:
+      # typescript-eslint requires typescript <6.1.0, so TS 7 fails `npm ci`
+      # with ERESOLVE. Remove once its peer range allows TS 7:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: "typescript"
+        versions: [">=7"]
     groups:
       npm-minor-and-patch:
         update-types:
