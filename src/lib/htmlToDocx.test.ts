@@ -63,7 +63,7 @@ describe("htmlFragmentToDocxBlocks", () => {
     expect(blocks.length).toBe(1);
     const s = serialized(blocks[0]);
     expect(s).toContain('"w:i"');
-    expect(s).toContain("Quote one\\nQuote two");
+    expect(s).toMatch(/"Quote one".*?"w:br".*?"Quote two"/);
   });
 
   it("maps a blockquote with no <p> children to its trimmed text content", () => {
@@ -71,11 +71,11 @@ describe("htmlFragmentToDocxBlocks", () => {
     expect(serialized(blocks[0])).toContain("Plain quote");
   });
 
-  it("maps <pre> to a monospace paragraph with verbatim text", () => {
+  it("maps <pre> to a monospace paragraph, preserving line breaks and indentation", () => {
     const blocks = htmlFragmentToDocxBlocks("<pre>const x = 1;\n  indented</pre>");
     const s = serialized(blocks[0]);
     expect(s).toContain("Consolas");
-    expect(s).toContain("const x = 1;\\n  indented");
+    expect(s).toMatch(/"const x = 1;".*?"w:br".*?" {2}indented"/);
   });
 
   it("maps inline <code> to a monospace run", () => {
